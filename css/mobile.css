@@ -395,6 +395,12 @@
   #content .monthly-news > .shell {
     margin-top: 8px !important;
   }
+
+  /* The contact form starts under the menu. Do not fade away the name field. */
+  #content > .contact-layout {
+    -webkit-mask: none !important;
+    mask: none !important;
+  }
 }
 
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) {
