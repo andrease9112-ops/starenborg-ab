@@ -4,6 +4,8 @@
     --mobile-header-height: 58px;
     --mobile-nav-height: 92px;
     --mobile-safe-top: env(safe-area-inset-top, 0px);
+    --mobile-photo-space: calc(100dvh - var(--mobile-header-height) - var(--mobile-nav-height) - var(--mobile-safe-top));
+    --mobile-photo-ratio: 2.256;
   }
 
   html {
@@ -288,30 +290,36 @@
     text-align: center;
   }
 
-  /* One screen-sized background. The in-flow copy is removed so it cannot scroll in. */
+  /* Whole photo, scaled to the device. Width follows the screen; height follows the picture. */
   #content > .hero-backdrop {
     position: fixed !important;
-    top: calc(var(--mobile-header-height) + var(--mobile-safe-top)) !important;
+    top: calc(var(--mobile-header-height) + var(--mobile-nav-height) + var(--mobile-safe-top)) !important;
     left: 0 !important;
-    width: 100% !important;
-    height: calc(100dvh - var(--mobile-header-height) - var(--mobile-safe-top)) !important;
-    right: auto !important;
+    right: 0 !important;
+    width: min(100%, calc(var(--mobile-photo-space) * var(--mobile-photo-ratio))) !important;
+    height: auto !important;
+    aspect-ratio: var(--mobile-photo-ratio) !important;
+    max-height: var(--mobile-photo-space) !important;
+    margin-inline: auto !important;
     bottom: auto !important;
     z-index: -1 !important;
     overflow: hidden !important;
     pointer-events: none !important;
-    margin: 0 !important;
     padding: 0 !important;
     background: #0b202b !important;
+  }
+
+  #content:has(.department-scroll-copy) > .hero-backdrop {
+    --mobile-photo-ratio: 2;
   }
 
   #content > .hero-backdrop > img {
     display: block !important;
     width: 100% !important;
     height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
     object-position: center center !important;
     opacity: 1 !important;
   }
@@ -330,9 +338,18 @@
     overflow: visible !important;
   }
 
-  #content > .hero-home {
-    height: calc(100dvh - var(--mobile-header-height) - var(--mobile-safe-top)) !important;
+  #content > .hero-home,
+  #content:has(.department-scroll-copy) > .hero {
+    height: auto !important;
+    width: min(100%, calc(var(--mobile-photo-space) * var(--mobile-photo-ratio))) !important;
+    aspect-ratio: var(--mobile-photo-ratio) !important;
+    max-height: var(--mobile-photo-space) !important;
     min-height: 0 !important;
+    margin-inline: auto !important;
+  }
+
+  #content:has(.department-scroll-copy) {
+    --mobile-photo-ratio: 2;
   }
 
   #content > .hero-home > .pagehead {
@@ -340,7 +357,7 @@
     left: 0 !important;
     right: 0 !important;
     top: auto !important;
-    bottom: clamp(72px, 16svh, 140px) !important;
+    bottom: 10px !important;
     z-index: 2 !important;
     padding: 0 16px !important;
   }
